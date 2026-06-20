@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/lobster-trap/Kickama/schemas/diagnostic_metadata.schema.json",
+  "title": "Diagnostic Build Metadata",
+  "description": "Schema for the diagnostic build metadata JSON report emitted by build.py's build_diagnostic_report() function. Captures the results of a multi-language module build, including per-module pass/fail status, timing, and diagnostic log references.",
+  "type": "object",
+  "properties": {
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp when the diagnostic report was generated."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}$",
+      "description": "First 8 hex characters of the Git commit SHA at HEAD."
+    },
+    "diagnostic_logd": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "description": "Relative path to the encrypted .logd diagnostic artifact." },
+        {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of relative paths when the .logd was split into chunks."
+        }
+      ],
+      "description": "Reference(s) to the encrypted diagnostic log artifact(s)."
+    },
+    "diagnostic_logd_error": {
+      "type": ["string", "null"],
+      "description": "Error message if the .logd could not be created, or null on success."
+    },
+    "message_blocker": {
+      "type": ["string", "null"],
+      "description": "If set, a message explaining why no build results are present (e.g., encryptly was blocked)."
+    },
+    "chunked": {
+      "type": "boolean",
+      "description": "Whether the diagnostic log was split into multiple chunk files."
+    },
+    "chunk_size_bytes": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Size of each chunk in bytes when chunked is true, or null otherwise."
+    },
+    "password": {
+      "type": ["string", "null"],
+      "description": "Password used to encrypt the .logd artifact, or null if encryption failed."
+    },
+    "decrypt_command": {
+      "type": ["string", "null"],
+      "description": "Shell command to decrypt the .logd artifact, or null if unavailable."
+    },
+    "total_modules": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Total number of build modules that were attempted."
+    },
+    "passed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of modules that built successfully."
+    },
+    "failed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Number of modules that failed to build."
+    },
+    "modules": {
+      "type": "array",
+      "description": "List of per-module build results.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Module name (e.g., 'backend', 'frontend', 'market')."
+          },
+          "status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL"],
+            "description": "Build outcome for this module."
+          },
+          "elapsed_seconds": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Wall-clock seconds the module build took."
+          },
+          "artifact": {
+            "type": ["string", "null"],
+            "description": "Relative path to the built artifact, or null if build failed or produced no artifact."
+          },
+          "output": {
+            "type": "string",
+            "description": "Captured stdout/stderr output from the build command."
+          }
+        },
+        "required": ["name", "status", "elapsed_seconds", "output"],
+        "additionalProperties": false
+      }
+    },
+    "pr_note": {
+      "type": "string",
+      "description": "Standard note reminding contributors to include diagnostic artifacts in their PR."
+    }
+  },
+  "required": [
+    "generated_at",
+    "commit",
+    "chunked",
+    "total_modules",
+    "passed",
+    "failed",
+    "modules",
+    "pr_note"
+  ],
+  "additionalProperties": false
+}

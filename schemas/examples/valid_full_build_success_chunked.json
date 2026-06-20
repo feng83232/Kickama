@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-06-19T09:30:15.123456+00:00",
+  "commit": "abcd1234",
+  "diagnostic_logd": [
+    "diagnostic/build-abcd1234-part001.logd",
+    "diagnostic/build-abcd1234-part002.logd"
+  ],
+  "diagnostic_logd_error": null,
+  "message_blocker": null,
+  "chunked": true,
+  "chunk_size_bytes": 41943040,
+  "password": "9z8y7x6w5v4u3t2s1r0q",
+  "decrypt_command": "encryptly unpack diagnostic/build-abcd1234.logd <outdir> --password 9z8y7x6w5v4u3t2s1r0q",
+  "total_modules": 3,
+  "passed": 3,
+  "failed": 0,
+  "modules": [
+    {
+      "name": "backend",
+      "status": "PASS",
+      "elapsed_seconds": 42.5,
+      "artifact": "backend/target/release/backend",
+      "output": "   Compiling backend v0.1.0\n    Finished release [optimized] target(s) in 42.50s"
+    },
+    {
+      "name": "market",
+      "status": "PASS",
+      "elapsed_seconds": 12.3,
+      "artifact": "market/market",
+      "output": "Build succeeded"
+    },
+    {
+      "name": "frontend",
+      "status": "PASS",
+      "elapsed_seconds": 8.1,
+      "artifact": null,
+      "output": "✔ Build complete (8.1s)"
+    }
+  ],
+  "pr_note": "Include the encrypted diagnostic logd artifact(s): diagnostic/build-abcd1234-part001.logd, diagnostic/build-abcd1234-part002.logd. The encrypted .logd is the required diagnostic content for PR review; this JSON file is metadata. Maintainers may ask you to remove these diagnostic artifacts before merging."
+}

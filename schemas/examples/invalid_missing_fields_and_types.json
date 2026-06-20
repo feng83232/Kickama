@@ -1,0 +1,20 @@
+{
+  "generated_at": "not-a-datetime",
+  "commit": "tooshort",
+  "diagnostic_logd": "some/path.logd",
+  "chunked": "yes",
+  "chunk_size_bytes": -1,
+  "total_modules": 2,
+  "passed": 3,
+  "failed": -1,
+  "modules": [
+    {
+      "name": "backend",
+      "status": "UNKNOWN",
+      "elapsed_seconds": "slow",
+      "artifact": 42,
+      "output": 123
+    }
+  ],
+  "pr_note": "This payload deliberately violates the schema for validation testing."
+}
