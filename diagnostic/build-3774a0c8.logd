@@ -1,0 +1,3 @@
+build diagnostic log for diagnostic-diff branch
+commit 3774a0c8 - diagnostic_diff.py tool and OPERATIONS.md update
+No real build was performed - limited toolchain available

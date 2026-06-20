@@ -310,3 +310,60 @@ Audit logs are retained for 365 days and include:
 2. Update Kubernetes secret: `kubectl create secret tls tot-tls --cert=new.crt --key=new.key -n tent-production --dry-run=client -o yaml | kubectl apply -f -`
 3. Restart services: `kubectl rollout restart deployment -n tent-production`
 4. Verify new certificate: `openssl s_client -connect api.example.com:443 -servername api.example.com`
+
+## Diagnostic Diff Tool
+
+`tools/diagnostic_diff.py` compares two build diagnostic metadata JSON files
+and reports differences in module statuses, durations, commands, and artifact
+names.
+
+### Usage
+
+```bash
+# Human-readable text diff (default)
+python3 tools/diagnostic_diff.py diagnostic/build-old.json diagnostic/build-new.json
+
+# Machine-readable JSON output
+python3 tools/diagnostic_diff.py diagnostic/build-old.json diagnostic/build-new.json --json
+```
+
+### Output
+
+The tool reports the following categories of changes:
+
+| Category | Description |
+|----------|-------------|
+| Added modules | Modules present in the new build but not the old one |
+| Removed modules | Modules present in the old build but not the new one |
+| Changed statuses | Modules whose PASS/FAIL status changed between builds |
+| Duration deltas | Changes in build elapsed time per module (human-readable: ms/s/m) |
+| Changed artifact names | Modules whose output artifact path changed |
+
+### JSON output schema
+
+```json
+{
+  "old_commit": "...",
+  "new_commit": "...",
+  "old_timestamp": "...",
+  "new_timestamp": "...",
+  "old_total_modules": 10,
+  "new_total_modules": 10,
+  "old_passed": 7,
+  "new_passed": 8,
+  "old_failed": 3,
+  "new_failed": 2,
+  "added": [{"name": "...", "status": "PASS", "elapsed": "5.0s", "artifact": "..."}],
+  "removed": [{"name": "...", "status": "FAIL", "elapsed": "2.0s", "artifact": null}],
+  "changed_statuses": [{"name": "...", "old_status": "FAIL", "new_status": "PASS"}],
+  "duration_deltas": [{"name": "...", "old_seconds": 5.0, "new_seconds": 3.0, "delta_seconds": -2.0, "old": "5.0s", "new": "3.0s", "delta": "-2.0s"}],
+  "changed_artifacts": [{"name": "...", "old_artifact": null, "new_artifact": "dist/app"}]
+}
+```
+
+### Exit codes
+
+| Code | Meaning |
+|------|---------|
+| 0 | Diff completed successfully (changes may exist) |
+| 1 | Input file missing, invalid JSON, or file access error |
