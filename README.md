@@ -1,6 +1,15 @@
+<div align="center">
+
 # Tent of Trials
 
 Trading and risk platform.
+
+[![Build Status](https://img.shields.io/badge/build-checking-2ea44f?style=flat-square)](https://github.com/lobster-trap/Kickama/actions)
+[![EditorConfig](https://img.shields.io/badge/EditorConfig-✓-2ea44f?style=flat-square)](.editorconfig)
+[![License](https://img.shields.io/badge/license-MIT%2FApache%202.0%2FGPL%203.0-blue?style=flat-square)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
+
+</div>
 
 ## Getting Started
 
