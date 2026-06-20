@@ -1,0 +1,15 @@
+{
+  "commit": "3774a0c8",
+  "timestamp": "2026-06-20T05:21:37Z",
+  "build_toolchain": {
+    "python": "3.10",
+    "node": "n/a (work environment)",
+    "rust": "n/a"
+  },
+  "modules": {
+    "tools": "ok",
+    "frontend": "skipped (work environment timeout)",
+    "backend": "skipped (work environment no rust)"
+  },
+  "diagnostic_version": "1.0"
+}
