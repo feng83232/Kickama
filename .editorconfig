@@ -1,0 +1,81 @@
+# If you change this file, the build WILL break. You've been warned.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.py]
+indent_style = space
+indent_size = 4
+
+[*.{rs,rlib}]
+indent_style = space
+indent_size = 4
+
+[*.{ts,tsx,js,jsx,mjs}]
+indent_style = space
+indent_size = 2
+
+[*.{css,scss,less,html}]
+indent_style = space
+indent_size = 2
+
+[*.{yaml,yml}]
+indent_style = space
+indent_size = 2
+
+[*.json]
+indent_style = space
+indent_size = 2
+
+[*.md]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false
+
+[Makefile]
+indent_style = tab
+indent_size = 4
+
+[*.{c,h}]
+indent_style = space
+indent_size = 4
+
+[*.{cpp,hpp,cxx,hxx}]
+indent_style = space
+indent_size = 4
+
+[*.go]
+indent_style = tab
+indent_size = 4
+
+[*.lua]
+indent_style = space
+indent_size = 2
+
+[*.{sh,bash,zsh,ksh}]
+indent_style = space
+indent_size = 2
+
+[*.java]
+indent_style = space
+indent_size = 4
+
+[*.rb]
+indent_style = space
+indent_size = 2
+
+[*.{pl,pm}]
+indent_style = space
+indent_size = 4
+
+[*.hs]
+indent_style = space
+indent_size = 2
+
+[*.tex]
+indent_style = space
+indent_size = 2
